@@ -78,6 +78,12 @@ def ensure_ohlcv_columns(df):
     # Forzar strings
     df.columns = [str(c) for c in df.columns]
 
+    # El cierre ajustado por dividendos no se mezcla con apertura, máximo y mínimo sin
+    # ajustar: la vela quedaría deforme. Solo se usa si no viene el cierre normal.
+    ajustados = [c for c in df.columns if 'adj' in c.lower()]
+    if any('close' in c.lower() for c in df.columns if c not in ajustados):
+        df = df.drop(columns=ajustados)
+
     # Mapear variantes a Title case
     mapping = {}
     used = set()
@@ -89,8 +95,6 @@ def ensure_ohlcv_columns(df):
             mapping[c] = 'High'; used.add('High')
         elif 'low' in low and 'Low' not in used:
             mapping[c] = 'Low'; used.add('Low')
-        elif 'adj close' in low and 'Close' not in used:
-            mapping[c] = 'Close'; used.add('Close')
         elif 'close' in low and 'Close' not in used:
             mapping[c] = 'Close'; used.add('Close')
         elif 'volume' in low and 'Volume' not in used:
