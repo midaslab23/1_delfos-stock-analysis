@@ -26,7 +26,7 @@
 - La prueba no descuenta comisiones, impuestos ni diferencia entre compra y venta.
 - Supone que los pesos se mantienen fijos todos los días, lo que implica reajustar el portafolio a diario.
 - Un solo periodo de prueba no demuestra que una estrategia vaya a repetirse.
-- En análisis técnico, el cierre está ajustado por dividendos, pero apertura, máximo y mínimo no. Puede mover algunas señales.
+- El análisis técnico usa precios sin ajustar por dividendos, así que el pago de un dividendo se ve como una caída. El portafolio sí usa cierres ajustados.
 - Es un proyecto educativo; no es asesoría de inversión.
 
 ## Estructura
