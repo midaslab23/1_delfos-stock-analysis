@@ -6,3 +6,4 @@ matplotlib
 mplfinance
 ta
 scikit-learn
+six
