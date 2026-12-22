@@ -69,6 +69,11 @@ def normalize_weights(s):
 def optimize_min_variance(returns_df):
     cov = returns_df.cov().values
     n = cov.shape[0]
+    # La varianza diaria (~0.0001) es menor que la tolerancia de SLSQP, que se detenía
+    # en los pesos iniciales. Dividir entre la varianza media no cambia el mínimo.
+    escala = np.trace(cov) / n
+    if escala > 0:
+        cov = cov / escala
     def fun(w): return w.dot(cov).dot(w)
     x0 = np.ones(n)/n
     bounds = [(0.0,1.0)] * n
