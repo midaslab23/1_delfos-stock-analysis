@@ -1,0 +1,35 @@
+.portada { --tono: #9AD8FF; color: #F6F3EC; font-size: 16px; line-height: 1.55; }
+.portada p { margin: 0; color: #B4BACB; font-weight: 300; }
+.cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; min-height: 100px; }
+.nombre { font-size: 18px; font-weight: 600; }
+.numero { font-weight: 700; font-size: clamp(44px, 5.4vw, 68px); line-height: 1.05; letter-spacing: -.03em; color: var(--tono); text-shadow: 0 0 30px var(--tono); font-variant-numeric: tabular-nums; transition: color .5s; }
+.que { flex: 0 1 25em; min-height: 53px; font-size: 17px; }
+.escena { position: relative; height: clamp(300px, 36vw, 430px); margin-top: 18px; }
+.halo { position: absolute; left: 50%; top: 66%; width: min(70%, 620px); aspect-ratio: 1.7; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--tono), transparent); opacity: .17; }
+.lienzo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linejoin: round; }
+.lienzo path { vector-effect: non-scaling-stroke; }
+/* La máscara es más alta que la escena para no recortar el brillo. */
+.capa { position: absolute; inset: -20px 0; opacity: 0; clip-path: inset(0 100% 0 0); transition: clip-path .01s, opacity .5s; }
+.capa > div { position: absolute; inset: 20px 0; }
+.capa.ver { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path 1.7s cubic-bezier(.4, .1, .3, 1), opacity .5s; }
+.capa.todas { opacity: .75; clip-path: inset(0 0 0 0); }
+.capa.mezcla { clip-path: inset(0 50% 0 0); }
+.capa.mezcla.ver { clip-path: inset(0 0 0 0); transition: clip-path 2.2s cubic-bezier(.4, .1, .3, 1) .35s, opacity .5s; }
+.templo { position: absolute; left: 50%; bottom: 0; width: clamp(118px, 20%, 226px); transform: translateX(-50%); }
+.templo svg { display: block; width: 100%; overflow: visible; fill: none; }
+.techo { fill: #10131C; stroke: var(--tono); stroke-width: 4; filter: drop-shadow(0 0 9px var(--tono)); transition: stroke .5s; }
+.piedra { fill: #10131C; stroke: #9AD8FF; stroke-width: 2.6; }
+.col { stroke: #5E6886; fill: #10131C; stroke-width: 2.2; transition: stroke .5s; }
+.llena { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; transition: transform .9s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
+.lados { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #30374B; padding-top: 14px; font-size: 15px; }
+.lados b { font-weight: 600; }
+.lados div:last-child { text-align: right; } .lados div:last-child b { color: #9AD8FF; }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+.botones button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #3E475F; background: transparent; color: #F6F3EC; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .4s; }
+.botones button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.botones button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #10131C; }
+.botones button[aria-pressed="true"]::before { background: #10131C; }
+.botones .pausa { width: 46px; padding: 0; justify-content: center; border-color: #3FB4FF; }
+.botones .pausa::before { display: none; }
+.botones button:focus-visible { outline: 2px solid #9AD8FF; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .portada * { transition: none !important; } }
